@@ -61,6 +61,16 @@ jobs:
             "$ALPINE_IMAGE" /src/scripts/ci-build.sh
           rm -rf "$RUNNER_TEMP/keys"
 
+      # Pull requests: the packages built here (signed with the throwaway
+      # key), so the phone test can install them with --allow-untrusted
+      # instead of rebuilding art_standalone on the phone.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name == 'pull_request'
+        with:
+          name: packages-aarch64
+          path: out/edge/aarch64/*.apk
+          retention-days: 7
+
       # The site URL, with the custom domain once it is set.
       - id: pages
         if: github.event_name != 'pull_request'
