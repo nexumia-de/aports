@@ -38,7 +38,8 @@ scripts/fetch-published.sh DEST  the packages published now into DEST/edge/<arch
 scripts/ci-build.sh         root in alpine:edge: edge/testing, apk upgrade, alpine-sdk, keys, build.sh -F -r
 keys/<name>.rsa.pub         public signing key
 
-publish.yml       pull request: build with a throwaway key, publish nothing
+publish.yml       pull request: build with a throwaway key, publish nothing;
+                  the built .apk files as artifact packages-aarch64 (7 days)
                   push to main: build in environment apk-signing, sign,
                   site = edge/aarch64/{APKINDEX.tar.gz,*.apk} + keys/ + index.html,
                   deploy to Pages → https://apk.nexumia.de/

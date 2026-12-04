@@ -16,3 +16,6 @@
 
 ## 2026-11-02
 * **libopensles-standalone from upstream**: built here from upstream's newest commit on GitLab (branch `known_working_desktop_build`) instead of Alpine testing's 2025-09-13 snapshot, without a fork. `scripts/update.sh` learns GitLab sources, so the daily update check moves the pin; `scripts/build.sh` builds it before `android-translation-layer` ([apk repository](repository.md#packages)).
+
+## 2026-12-02
+* **Pull request packages as artifact**: `publish.yml` uploads the `.apk` files a pull request built (throwaway key) as the artifact `packages-aarch64` for 7 days, so the phone test installs them with `--allow-untrusted` instead of rebuilding `art_standalone` on the phone ([apk repository](repository.md)).
