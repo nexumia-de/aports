@@ -9,6 +9,12 @@ echo https://dl-cdn.alpinelinux.org/alpine/edge/testing >>/etc/apk/repositories
 # Build against current edge, like the devices, not the image's snapshot.
 apk upgrade --update-cache --no-cache
 apk add --no-cache alpine-sdk
+# pcsc-lite needs libsystemd, which only postmarketOS' systemd repository has
+# (the devices run it; it also provides libudev). Tagged, so nothing else
+# comes from there; installed here because abuild cannot ask for a tag.
+cp /src/keys/pmos/*.pub /etc/apk/keys/
+echo "@pmos-systemd https://mirror.postmarketos.org/postmarketos/extra-repos/systemd/master" >>/etc/apk/repositories
+apk add --no-cache systemd-dev@pmos-systemd
 
 export PACKAGER="GitHub Actions <41898282+github-actions[bot]@users.noreply.github.com>"
 if ls /keys/*.rsa >/dev/null 2>&1; then

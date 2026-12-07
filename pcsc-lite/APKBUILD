@@ -1,0 +1,94 @@
+# Contributor: nexumia-de <https://github.com/nexumia-de>
+# Alpine's main/pcsc-lite (alpinelinux/aports 2db26b3af596) with
+# -D libsystemd=true: Alpine builds pcscd without systemd but ships the
+# socket unit (pcsc-lite-systemd, --auto-exit), so pcscd ignores the
+# socket systemd passes, makes its own (0666) and is restarted in a loop.
+# libsystemd comes from postmarketOS' systemd repository (scripts/ci-build.sh),
+# which the devices run. pkgrel starts at 100, above Alpine's; pkgver
+# follows Alpine (scripts/update.sh).
+# Contributor: Carlo Landmeter <clandmeter@alpinelinux.org>
+# Contributor: Timo Teräs <timo.teras@iki.fi>
+# Maintainer: Timo Teräs <timo.teras@iki.fi>
+pkgname=pcsc-lite
+pkgver=2.5.2
+pkgrel=100
+pkgdesc="Middleware to access a smart card using SCard API (PC/SC)"
+url="https://pcsclite.apdu.fr/"
+arch="all"
+license="BSD-3-Clause AND BSD-2-Clause AND ISC"
+depends_dev="
+	$pkgname-libs=$pkgver-r$pkgrel
+	"
+makedepends="
+	$depends_dev
+	flex
+	libcap-ng-utils
+	meson
+	perl-dev
+	systemd-dev
+	"
+install="$pkgname.pre-install $pkgname.pre-upgrade"
+subpackages="
+	$pkgname-static
+	$pkgname-dev
+	$pkgname-doc
+	$pkgname-spy-libs:spylibs
+	$pkgname-systemd
+	$pkgname-libs
+	$pkgname-openrc
+	"
+source="https://pcsclite.apdu.fr/files/pcsc-lite-$pkgver.tar.xz
+	pcscd.initd
+	"
+
+build() {
+	abuild-meson . build \
+		-D default_library=both \
+		-D libusb=false \
+		-D libudev=true \
+		-D polkit=false \
+		-D libsystemd=true \
+		-D systemdunit=system
+
+	meson compile -C build
+}
+
+check() {
+	meson test --print-errorlogs -C build
+}
+
+package() {
+	license="$license AND GPL-3.0-or-later"
+
+	meson install --no-rebuild --destdir "$pkgdir" -C build
+
+	install -D -m755 "$srcdir"/pcscd.initd "$pkgdir"/etc/init.d/pcscd
+
+	mkdir -p "$pkgdir"/usr/lib/pcsc/drivers
+}
+
+spylibs() {
+	pkgdesc="$pkgdesc (log/debug/spy libraries)"
+	license="GPL-3.0-or-later"
+
+	amove usr/lib/libpcscspy.so.*
+}
+
+libs() {
+	pkgdesc="$pkgdesc (libraries)"
+
+	amove usr/lib
+}
+
+dev() {
+	default_dev
+
+	# move back the /usr/lib/libpcsclite.so
+	# see http://bugs.alpinelinux.org/issues/3236 (and 6392)
+	mv "$subpkgdir"/usr/lib/libpcsclite.so "$pkgdir"/usr/lib/libpcsclite.so
+}
+
+sha512sums="
+f8b20a7654c3a8607c090827df9242de4518cdd592faa558f0a0ace2ccfc24b00f1316d2566fafe4e4045c61897868213ca3d0e4eea4e472d1841968e65ce85c  pcsc-lite-2.5.2.tar.xz
+d39cd7537ff671b6c8c65bf16c6be75c887c1708bad11e635bf9fc5dce4b287808c561450a85525d71dffc84e4e1f79200696a5936d5a895e50cec898cc4d945  pcscd.initd
+"

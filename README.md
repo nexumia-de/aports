@@ -9,6 +9,8 @@ GitHub Actions and published as a signed apk repository at
 | `android-translation-layer` | [nexumia-de/android_translation_layer](https://github.com/nexumia-de/android_translation_layer), branch `phosh`: Android Translation Layer with the fixes for Phosh |
 | `art_standalone` | [nexumia-de/art_standalone](https://github.com/nexumia-de/art_standalone), branch `phosh`: upstream plus two wolfssljni fixes that F-Droid needs in ATL and a fix for lambdas in the Java core library (`java.time`) ([details](docs/repository.md#packages)) |
 | `bionic_translation` | [nexumia-de/bionic_translation](https://github.com/nexumia-de/bionic_translation), branch `phosh`: upstream plus two functions that current NDK libraries need (React Native, DB Navigator) ([details](docs/repository.md#packages)) |
+| `ifdnlnfc` | [jurajsarinay/ifdnlnfc](https://github.com/jurajsarinay/ifdnlnfc), branch `main`: pcscd driver that makes a Linux kernel NFC device (a phone's NFC chip) a PC/SC card reader, with `/etc/reader.conf.d/libnlnfc` for `nfc0` |
+| `pcsc-lite` | Alpine's `main/pcsc-lite` built with `-D libsystemd=true`, so `pcscd.socket` works (Alpine's pcscd ignores it) ([details](docs/repository.md#packages)) |
 | `libopensles-standalone` | [android_translation_layer/libopensles-standalone](https://gitlab.com/android_translation_layer/libopensles-standalone) on GitLab, branch `known_working_desktop_build`: upstream as is, newer than Alpine's package |
 
 ## Use
