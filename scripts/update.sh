@@ -26,6 +26,26 @@ art_standalone | bionic_translation)
 	archive=$pkg
 	branch=phosh
 	;;
+ifdnlnfc)
+	host=github
+	repo=jurajsarinay/ifdnlnfc
+	archive=$pkg
+	branch=main
+	;;
+pcsc-lite)
+	# Follows the version of Alpine's main/pcsc-lite (see its APKBUILD); only
+	# the release tarball's checksum changes, the other sources stay.
+	ours=$(sed -n 's/^pkgver=//p' "$apkbuild")
+	theirs=$(curl -fsSL https://gitlab.alpinelinux.org/alpine/aports/-/raw/master/main/pcsc-lite/APKBUILD | sed -n 's/^pkgver=//p')
+	[ -n "$theirs" ] || { echo "no pkgver in Alpine's pcsc-lite" >&2; exit 1; }
+	[ "$theirs" != "$ours" ] || exit 0
+	file=pcsc-lite-$theirs.tar.xz
+	sum=$(curl -fsSL "https://pcsclite.apdu.fr/files/$file" | sha512sum | cut -d' ' -f1)
+	sed -i -e "s/^pkgver=.*/pkgver=$theirs/" -e "s/^pkgrel=.*/pkgrel=100/" \
+		-e "s/^[0-9a-f]\{128\}  pcsc-lite-.*\.tar\.xz$/$sum  $file/" "$apkbuild"
+	echo "$theirs-r100"
+	exit 0
+	;;
 libopensles-standalone)
 	host=gitlab
 	repo=android_translation_layer/libopensles-standalone

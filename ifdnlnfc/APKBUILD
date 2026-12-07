@@ -1,0 +1,55 @@
+# Contributor: nexumia-de <https://github.com/nexumia-de>
+# pcscd driver (IFD handler) for NFC devices of the Linux kernel's NFC
+# subsystem, e.g. a phone's built-in chip (/sys/class/nfc/nfc0): they
+# become a PC/SC card reader. pcscd needs CAP_NET_ADMIN for it (the
+# NFC netlink commands that power the chip and poll). Upstream as is;
+# _commit and pkgver are updated by scripts/update.sh.
+pkgname=ifdnlnfc
+pkgver=0_git20250610211151
+pkgrel=0
+_commit="86703e844652ce99bfd5a4d2aa4fceb7c3fb2a5a"
+pkgdesc="PC/SC IFD handler for Linux kernel NFC devices"
+url="https://github.com/jurajsarinay/ifdnlnfc"
+arch="all"
+license="GPL-2.0-or-later"
+depends="pcsc-lite"
+makedepends="
+	autoconf
+	automake
+	libnl3-dev
+	libtool
+	linux-headers
+	pcsc-lite-dev
+	"
+source="ifdnlnfc-$_commit.tar.gz::https://github.com/jurajsarinay/ifdnlnfc/archive/$_commit.tar.gz"
+options="!check" # no tests
+builddir="$srcdir/ifdnlnfc-$_commit"
+
+prepare() {
+	default_prepare
+	./bootstrap.sh
+}
+
+build() {
+	./configure \
+		--build=$CBUILD \
+		--host=$CHOST \
+		--prefix=/usr
+	make
+}
+
+package() {
+	make DESTDIR="$pkgdir" install
+	rm -f "$pkgdir"/usr/lib/*.la "$pkgdir"/usr/lib/*.a
+	# the first kernel NFC device (nfc0) as a reader; CHANNELID is its index
+	mkdir -p "$pkgdir"/etc/reader.conf.d
+	cat >"$pkgdir"/etc/reader.conf.d/libnlnfc <<-END
+		FRIENDLYNAME "Linux NFC Reader"
+		LIBPATH /usr/lib/libnlnfc.so
+		CHANNELID 0
+	END
+}
+
+sha512sums="
+8020654b8a8e37b27f16f6b6b5abd2a155cca89fc3e557c906ca77f91ac0a85e761059f49d040a97725de43d3d9a352c29d1bc5a72df4c30d3e88ab715cfdd97  ifdnlnfc-86703e844652ce99bfd5a4d2aa4fceb7c3fb2a5a.tar.gz
+"
