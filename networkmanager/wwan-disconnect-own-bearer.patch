@@ -1,0 +1,67 @@
+--- NetworkManager-1.58.0/src/core/devices/wwan/nm-modem-broadband.c	2026-07-20 15:33:30.000000000 +0200
++++ NetworkManager-1.58.0/src/core/devices/wwan/nm-modem-broadband.c	2026-12-11 20:14:13.073607163 +0100
+@@ -86,6 +86,9 @@
+     MMBearerIpConfig *ipv6_config;
+ 
+     guint32 pin_tries;
++
++    /* path of the bearer that deactivate_cleanup() dropped, for disconnect() */
++    char *disconnect_bearer_path;
+ } NMModemBroadbandPrivate;
+ 
+ struct _NMModemBroadband {
+@@ -1357,6 +1360,7 @@
+ {
+     NMModemBroadband  *self = NM_MODEM_BROADBAND(modem);
+     DisconnectContext *ctx;
++    gs_free char      *bearer_path = NULL;
+ 
+     connect_context_clear(self);
+     _nm_modem_set_apn(NM_MODEM(self), NULL);
+@@ -1376,9 +1380,25 @@
+         return;
+     }
+ 
+-    _LOGD("notifying ModemManager about the modem disconnection");
++    /* Disconnect only the bearer this connection brought up. A NULL path has
++     * ModemManager disconnect ALL bearers of the modem, also those that other
++     * programs created (e.g. the IMS PDN of a VoLTE daemon). deactivate_cleanup()
++     * usually ran before us and dropped the bearer object, leaving its path. */
++    if (self->_priv.bearer)
++        bearer_path = g_strdup(mm_bearer_get_path(self->_priv.bearer));
++    else
++        bearer_path = g_steal_pointer(&self->_priv.disconnect_bearer_path);
++    nm_clear_g_free(&self->_priv.disconnect_bearer_path);
++
++    if (!bearer_path) {
++        _LOGD("no bearer of our own to disconnect");
++        nm_utils_invoke_on_idle(cancellable, disconnect_context_complete_on_idle, ctx);
++        return;
++    }
++
++    _LOGD("notifying ModemManager about the modem disconnection (bearer %s)", bearer_path);
+     mm_modem_simple_disconnect(self->_priv.simple_iface,
+-                               NULL, /* bearer path; if NULL given ALL get disconnected */
++                               bearer_path,
+                                cancellable,
+                                simple_disconnect_ready,
+                                ctx);
+@@ -1396,6 +1416,10 @@
+     /* Cleanup IPv4 addresses and routes */
+     g_clear_object(&self->_priv.ipv4_config);
+     g_clear_object(&self->_priv.ipv6_config);
++    if (self->_priv.bearer) {
++        g_free(self->_priv.disconnect_bearer_path);
++        self->_priv.disconnect_bearer_path = g_strdup(mm_bearer_get_path(self->_priv.bearer));
++    }
+     g_clear_object(&self->_priv.bearer);
+ 
+     self->_priv.pin_tries = 0;
+@@ -1666,6 +1690,7 @@
+     g_clear_object(&priv->ipv4_config);
+     g_clear_object(&priv->ipv6_config);
+     g_clear_object(&priv->bearer);
++    nm_clear_g_free(&priv->disconnect_bearer_path);
+ 
+     if (priv->modem_iface) {
+         g_signal_handlers_disconnect_by_data(priv->modem_iface, self);

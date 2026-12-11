@@ -11,6 +11,7 @@ GitHub Actions and published as a signed apk repository at
 | `bionic_translation` | [nexumia-de/bionic_translation](https://github.com/nexumia-de/bionic_translation), branch `phosh`: upstream plus two functions that current NDK libraries need (React Native, DB Navigator) ([details](docs/repository.md#packages)) |
 | `ifdnlnfc` | [jurajsarinay/ifdnlnfc](https://github.com/jurajsarinay/ifdnlnfc), branch `main`: pcscd driver that makes a Linux kernel NFC device (a phone's NFC chip) a PC/SC card reader, with `/etc/reader.conf.d/libnlnfc` for `nfc0` |
 | `pcsc-lite` | Alpine's `main/pcsc-lite` built with `-D libsystemd=true`, so `pcscd.socket` works (Alpine's pcscd ignores it) ([details](docs/repository.md#packages)) |
+| `networkmanager` | postmarketOS' `extra-repos/systemd/networkmanager` with one patch: at a deactivation of mobile data (also at every suspend) NetworkManager disconnects its own bearer only, not the IMS PDN of a VoLTE daemon ([details](docs/repository.md#distribution-packages-with-a-change)) |
 | `libopensles-standalone` | [android_translation_layer/libopensles-standalone](https://gitlab.com/android_translation_layer/libopensles-standalone) on GitLab, branch `known_working_desktop_build`: upstream as is, newer than Alpine's package |
 
 ## Use
