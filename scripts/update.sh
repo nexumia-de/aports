@@ -46,6 +46,11 @@ pcsc-lite)
 	echo "$theirs-r100"
 	exit 0
 	;;
+networkmanager)
+	# Follows postmarketOS' package; rebuilt from it with this repository's
+	# changes by its own script.
+	exec "$root/scripts/update-networkmanager.sh"
+	;;
 libopensles-standalone)
 	host=gitlab
 	repo=android_translation_layer/libopensles-standalone
