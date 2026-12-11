@@ -4,9 +4,9 @@
 # tools/jni_upcall_gen). _commit and pkgver are updated by
 # scripts/update.sh.
 pkgname=android-translation-layer
-pkgver=0_git20261210085321
+pkgver=0_git20261211181344
 pkgrel=0
-_commit="0861459e173df0010953e2fe9b1e0079c22173c1"
+_commit="e1fa337d733684c59ff73df91ddb7969a75343ec"
 pkgdesc="A translation layer for running Android apps on a Linux system (nexumia-de Phosh fork)"
 url="https://github.com/nexumia-de/android_translation_layer"
 arch="aarch64"
@@ -59,5 +59,5 @@ package() {
 }
 
 sha512sums="
-37ed2fc48087aed2b541282226fa49b2f5fae616236aac477f7a7f716b37afd674b7615fea029a5868cc9ff5a34b851af848ed727af2fb005d52ad7f3fa1fd34  android_translation_layer-0861459e173df0010953e2fe9b1e0079c22173c1.tar.gz
+5fe47acdc7bf8adbf9be601e9088a70cf3021de13a790f06d7255af65a730e72fd3fbc1a8c312716ceebc9d13d51cd75f777c7f6b28813c6ddbbef24db0e0a57  android_translation_layer-e1fa337d733684c59ff73df91ddb7969a75343ec.tar.gz
 "
