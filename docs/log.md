@@ -22,3 +22,6 @@
 
 ## 2026-12-11
 * **networkmanager with the own-bearer patch**: postmarketOS' `networkmanager` rebuilt with `wwan-disconnect-own-bearer.patch`, so a suspend or switching mobile data off no longer disconnects the IMS PDN (VoLTE) on the Fairphone 6; `scripts/update-networkmanager.sh` follows pmaports, `networkmanager-wwan` provides `networkmanager-ims-safe`. New section [Distribution packages with a change](repository.md#distribution-packages-with-a-change), which also covers `pcsc-lite`.
+
+## 2026-12-15
+* **Install scripts that are symlinks**: `pcsc-lite.pre-upgrade` and `networkmanager.pre-upgrade` are symlinks at the distributions, but came here as text files holding the target's name, so apk reported `execve: Exec format error` and left the package marked as failed at every later run. They are symlinks again (`pcsc-lite` r101, `networkmanager` r103); `scripts/update-networkmanager.sh` restores such links, and `networkmanager`'s `pkgrel` is now theirs plus 101 ([apk repository](repository.md#distribution-packages-with-a-change)).
