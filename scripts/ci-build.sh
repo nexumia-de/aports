@@ -13,7 +13,7 @@ apk add --no-cache alpine-sdk
 # (the devices run it; it also provides libudev). Tagged, so nothing else
 # comes from there; installed here because abuild cannot ask for a tag.
 cp /src/keys/pmos/*.pub /etc/apk/keys/
-echo "@pmos-systemd https://mirror.postmarketos.org/postmarketos/extra-repos/systemd/master" >>/etc/apk/repositories
+echo "@pmos-systemd https://mirror.postmarketos.org/postmarketos/extra-repos/systemd/main" >>/etc/apk/repositories
 apk add --no-cache systemd-dev@pmos-systemd
 
 export PACKAGER="GitHub Actions <41898282+github-actions[bot]@users.noreply.github.com>"
