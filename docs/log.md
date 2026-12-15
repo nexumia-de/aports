@@ -19,3 +19,6 @@
 
 ## 2026-12-02
 * **Pull request packages as artifact**: `publish.yml` uploads the `.apk` files a pull request built (throwaway key) as the artifact `packages-aarch64` for 7 days, so the phone test installs them with `--allow-untrusted` instead of rebuilding `art_standalone` on the phone ([apk repository](repository.md)).
+
+## 2026-12-11
+* **networkmanager with the own-bearer patch**: postmarketOS' `networkmanager` rebuilt with `wwan-disconnect-own-bearer.patch`, so a suspend or switching mobile data off no longer disconnects the IMS PDN (VoLTE) on the Fairphone 6; `scripts/update-networkmanager.sh` follows pmaports, `networkmanager-wwan` provides `networkmanager-ims-safe`. New section [Distribution packages with a change](repository.md#distribution-packages-with-a-change), which also covers `pcsc-lite`.

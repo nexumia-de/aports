@@ -41,10 +41,12 @@ jobs:
             [ -n "$version" ] || continue
             # One branch per package; a newer commit replaces the open pull request's content.
             git checkout -q -B "$branch"
-            git commit -q -am "$pkg: update to $version"
+            # networkmanager is rebuilt from its distribution package, which can add files.
+            git add -A "$pkg"
+            git commit -q -m "$pkg: update to $version"
             git push -q --force origin "$branch"
             if ! gh pr list --head "$branch" --state open --json number --jq '.[].number' | grep -q .; then
               gh pr create --base main --head "$branch" --title "$pkg: update to $version" \
-                --body "Pins \`$pkg\` to the newest commit of its source branch (scripts/update.sh)."
+                --body "Moves \`$pkg\` to the newest state of its source (scripts/update.sh)."
             fi
           done

@@ -71,6 +71,7 @@ dependabot.yml    weekly: GitHub Actions SHAs
 | `bionic_translation` (with `-dev`, `-dbg`) | `nexumia-de/bionic_translation`, branch `phosh`, as GitHub archive of the pinned commit | APKBUILD from Alpine's `testing/bionic_translation` (alpinelinux/aports `f35539597b0e`). The fork's `phosh` is upstream plus `__register_atfork` (what the NDK's `pthread_atfork` calls) and `__strncat_chk`, without which Hermes (React Native) and Akamai's library fail to load. aarch64 only. Version like `art_standalone`. |
 | `ifdnlnfc` | `jurajsarinay/ifdnlnfc`, branch `main`, as GitHub archive of the pinned commit | pcscd IFD handler for kernel NFC devices (netlink + `AF_NFC`); installs `/usr/lib/libnlnfc.so` and `/etc/reader.conf.d/libnlnfc` (`CHANNELID 0` = `nfc0`). pcscd needs `CAP_NET_ADMIN` (a drop-in on the device). No fork, no fixes. Version like `art_standalone`. |
 | `pcsc-lite` (and its subpackages) | Alpine's `main/pcsc-lite` (alpinelinux/aports `2db26b3af596`), release tarball | Only change: `-D libsystemd=true` (and `systemd-dev` instead of `eudev-dev`). Alpine builds without libsystemd but ships `pcsc-lite-systemd` (socket unit, `--auto-exit`); such a pcscd ignores the socket, creates its own world-writable one, deletes it on exit and gets restarted in a loop by the socket unit. `systemd-dev` comes from postmarketOS' `extra-repos/systemd` (tag `@pmos-systemd`, key `keys/pmos/`), installed by `scripts/ci-build.sh`. `pkgrel` 100+ (above Alpine's); `scripts/update.sh` follows Alpine's `pkgver`. Drop the package when Alpine or postmarketOS builds pcscd with libsystemd. |
+| `networkmanager` (and its subpackages) | postmarketOS' `extra-repos/systemd/networkmanager` (pmaports commit in `_pmaports`), release tarball | One patch, `wwan-disconnect-own-bearer.patch`: see [Distribution packages with a change](#distribution-packages-with-a-change). Version `9999<upstream>` like postmarketOS', `pkgrel` theirs plus 100. `networkmanager-wwan` provides `networkmanager-ims-safe`. |
 | `libopensles-standalone` (with `-dev`, `-dbg`) | `android_translation_layer/libopensles-standalone` on GitLab, branch `known_working_desktop_build` (upstream's only branch), as GitLab archive of the pinned commit | APKBUILD from Alpine's `testing/libopensles-standalone` (alpinelinux/aports `3044a813`), which is stuck at upstream's 2025-09-13 state; upstream has since added an SDL `AudioRecorder` backend (recording through OpenSL ES from native code; Java's `AudioRecord` in ATL uses ALSA and does not go through it). No fork, as there are no fixes to carry; one is made when a fix is needed. aarch64 only. Version like `art_standalone`. |
 
 # From a fix to the phone
@@ -81,9 +82,11 @@ upstream on GitLab: only step 3 below applies to it, and
 
 The other three packages are built from a fork in `nexumia-de` with the same
 branches: `master` identical to upstream on GitLab, `phosh` (default)
-upstream plus the fork's fixes as commits. No package carries patches
-here, so a fix is a pull request in the fork, not a `.patch` file in
-this repository.
+upstream plus the fork's fixes as commits. These packages carry no
+patches here, so a fix is a pull request in the fork, not a `.patch`
+file in this repository. The exception is a distribution's own package
+rebuilt with a small change, see
+[below](#distribution-packages-with-a-change).
 
 1. Upstream changes: the fork's `.github/workflows/sync-upstream.yml`
    (daily 02:17 UTC) mirrors GitLab's `master` and opens a pull request
@@ -98,6 +101,52 @@ this repository.
 A changed upstream build (new dependency, new file to install) shows up
 as a failing build of the pin pull request; Alpine's APKBUILD in
 `testing/` is the reference for the fix.
+
+# Distribution packages with a change
+
+`pcsc-lite` and `networkmanager` are not nexumia-de software: each is
+the distribution's package, rebuilt with one change the phone needs
+until the distribution or upstream has it. Rules for such a package:
+
+- The APKBUILD and its files are the distribution's, unchanged except
+  for the change, a header that names it, and the `pkgrel` (theirs plus
+  100, or 100 where theirs is not followed). No fork: a fork of a
+  project this size would have to be kept in step for one line. The
+  change is a build option (`pcsc-lite`) or one `.patch` file
+  (`networkmanager`).
+- `scripts/update.sh` follows the distribution, so the package is never
+  older than theirs: `pcsc-lite` takes Alpine's `pkgver`;
+  `networkmanager` is rebuilt whole by
+  `scripts/update-networkmanager.sh` from the newest pmaports commit
+  that touched the package (files downloaded, the four edits applied,
+  the commit recorded in `_pmaports`). A change that no longer fits
+  fails the script or the build of the pull request, and nothing is
+  published.
+- On the device the package is installed with the tag, for
+  `networkmanager` every installed subpackage
+  (`apk add networkmanager@nexumia networkmanager-wwan@nexumia …`), so
+  apk prefers this repository's build.
+- Where another package needs the change, the changed package provides
+  a capability and the other depends on it: `networkmanager-wwan`
+  provides `networkmanager-ims-safe`. apk then keeps this build rather
+  than upgrade to one without the change, so an update cannot remove
+  the fix silently; the upgrade is held until this repository has
+  followed.
+- The change goes upstream; the package is dropped here once the
+  distribution ships it.
+
+`networkmanager`'s patch: at a deactivation of the WWAN connection
+(mobile data switched off, and every suspend) NetworkManager 1.58 calls
+ModemManager's `Simple.Disconnect` with an empty bearer path, which
+disconnects all bearers of the modem, also the IMS PDN that a VoLTE
+daemon (imsd on the Fairphone 6) created. VoLTE is then gone until the
+daemon notices. With the patch NetworkManager passes the path of the
+bearer its own connection brought up, and disconnects nothing when it
+has none. Upstream: NetworkManager work item 2050 (open). Checked on
+the Fairphone 6 on 2026-12-11 with a build of this APKBUILD without the
+`provides` line: `nmcli device disconnect` and a suspend end the
+internet bearer only, the IMS bearer and imsd's registration stay;
+before, both bearers ended.
 
 # Building on the phone
 
