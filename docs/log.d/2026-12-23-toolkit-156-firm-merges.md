@@ -1,0 +1,1 @@
+* **Update**: [apk repository](../repository.md#from-a-fix-to-the-phone) (nexumia-de/phosh-toolkit#156): the firm, not the owner, merges the pull requests of the forks and the pins here. The approval per publish in the environment `apk-signing` is unchanged.

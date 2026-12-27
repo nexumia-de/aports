@@ -90,10 +90,12 @@ rebuilt with a small change, see
 
 1. Upstream changes: the fork's `.github/workflows/sync-upstream.yml`
    (daily 02:17 UTC) mirrors GitLab's `master` and opens a pull request
-   `master` -> `phosh`; the owner merges it with a merge commit.
-2. Fixes: a pull request into the fork's `phosh`; the owner merges it.
+   `master` -> `phosh`; the firm merges it with a merge commit.
+2. Fixes: a pull request into the fork's `phosh`; the firm (GitHub
+   account `identical7`) reviews and merges it
+   ([decision](https://github.com/nexumia-de/phosh-toolkit/blob/main/docs/decisions/agents-merge.md)).
 3. `update-check.yml` (daily 03:41 UTC) pins the newest commit of each
-   package's source branch in a pull request `update/<package>`; the owner
+   package's source branch in a pull request `update/<package>`; the firm
    merges it. For an immediate update run `scripts/update.sh <package>`
    on such a branch and open the pull request by hand.
 4. The push to `main` publishes; devices get it with `apk upgrade`.
@@ -206,7 +208,7 @@ Still to do:
 Installing a package runs its install scripts as root, so whoever can
 publish here can run code as root on the devices. The agent works with a
 token of the owner's own GitHub account: on GitHub it acts as the owner,
-so "only the owner merges" is a rule, not a barrier. The barriers are:
+so "only the firm merges" is a rule, not a barrier. The barriers are:
 
 - The token has no access to secrets or Pages settings (`403`, checked
   2026-10-28), so the agent can neither read nor set the key.
