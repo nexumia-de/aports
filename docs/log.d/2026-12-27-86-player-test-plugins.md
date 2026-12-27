@@ -1,0 +1,1 @@
+* **Update**: [apk repository](../repository.md) (#86): `android-translation-layer` gets `gst-plugins-good` as `checkdepends`; the fork's new test `player` aborted in the package build without `wavparse` and `autoaudiosink`.

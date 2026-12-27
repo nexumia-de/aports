@@ -39,6 +39,8 @@ makedepends="
 	vulkan-loader-dev
 	webkit2gtk-6.0-dev
 	"
+# the player test plays a WAV file: wavparse and autoaudiosink
+checkdepends="gst-plugins-good"
 # maven downloads the Java libraries of tools/jni_upcall_gen
 options="net"
 source="android_translation_layer-$_commit.tar.gz::https://github.com/nexumia-de/android_translation_layer/archive/$_commit.tar.gz"
