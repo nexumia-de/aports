@@ -20,17 +20,11 @@ android-translation-layer)
 	archive=android_translation_layer
 	branch=phosh
 	;;
-art_standalone | bionic_translation)
+art_standalone | bionic_translation | ifdnlnfc)
 	host=github
 	repo=nexumia-de/$pkg
 	archive=$pkg
 	branch=phosh
-	;;
-ifdnlnfc)
-	host=github
-	repo=jurajsarinay/ifdnlnfc
-	archive=$pkg
-	branch=main
 	;;
 pcsc-lite)
 	# Follows the version of Alpine's main/pcsc-lite (see its APKBUILD); only

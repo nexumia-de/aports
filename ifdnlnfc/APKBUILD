@@ -2,14 +2,16 @@
 # pcscd driver (IFD handler) for NFC devices of the Linux kernel's NFC
 # subsystem, e.g. a phone's built-in chip (/sys/class/nfc/nfc0): they
 # become a PC/SC card reader. pcscd needs CAP_NET_ADMIN for it (the
-# NFC netlink commands that power the chip and poll). Upstream as is;
-# _commit and pkgver are updated by scripts/update.sh.
+# NFC netlink commands that power the chip and poll). The fork's branch
+# phosh is upstream (jurajsarinay/ifdnlnfc) plus Type 2 tags (MIFARE
+# Ultralight, NTAG) as PC/SC storage cards; _commit and pkgver are
+# updated by scripts/update.sh.
 pkgname=ifdnlnfc
-pkgver=0_git20250610211151
+pkgver=0_git20261228010948
 pkgrel=0
-_commit="86703e844652ce99bfd5a4d2aa4fceb7c3fb2a5a"
+_commit="25850bbdd3163e4973835418bc5adb4a4680bf49"
 pkgdesc="PC/SC IFD handler for Linux kernel NFC devices"
-url="https://github.com/jurajsarinay/ifdnlnfc"
+url="https://github.com/nexumia-de/ifdnlnfc"
 arch="all"
 license="GPL-2.0-or-later"
 depends="pcsc-lite"
@@ -21,7 +23,7 @@ makedepends="
 	linux-headers
 	pcsc-lite-dev
 	"
-source="ifdnlnfc-$_commit.tar.gz::https://github.com/jurajsarinay/ifdnlnfc/archive/$_commit.tar.gz"
+source="ifdnlnfc-$_commit.tar.gz::https://github.com/nexumia-de/ifdnlnfc/archive/$_commit.tar.gz"
 options="!check" # no tests
 builddir="$srcdir/ifdnlnfc-$_commit"
 
@@ -51,5 +53,5 @@ package() {
 }
 
 sha512sums="
-8020654b8a8e37b27f16f6b6b5abd2a155cca89fc3e557c906ca77f91ac0a85e761059f49d040a97725de43d3d9a352c29d1bc5a72df4c30d3e88ab715cfdd97  ifdnlnfc-86703e844652ce99bfd5a4d2aa4fceb7c3fb2a5a.tar.gz
+6ddb840ea42c93ee8d808a2ac608ba6fef182be5a8d9e4ce6eca080af2872d2b8a4be91b8c5decabe2979c5934c4c972f295c6dda82ff131adfe473379b845b1  ifdnlnfc-25850bbdd3163e4973835418bc5adb4a4680bf49.tar.gz
 "
