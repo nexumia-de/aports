@@ -4,9 +4,9 @@
 # lambda fixes F-Droid and DB Navigator need. _commit and pkgver are
 # updated by scripts/update.sh.
 pkgname=art_standalone
-pkgver=0_git20261227075432
+pkgver=0_git20270101105420
 pkgrel=0
-_commit="726860e0026668fefd0fa4fed81e1a2f419fe200"
+_commit="6b5ca8165d49b8f0070b78472b7c998fa6cdeeb7"
 pkgdesc="A standalone version of Dalvik with Art build in (nexumia-de fork)"
 url="https://github.com/nexumia-de/art_standalone"
 arch="aarch64"
@@ -118,5 +118,5 @@ adbd() {
 }
 
 sha512sums="
-54753244266be5e17863f0fcd88ed4b9486de6d5ae9480238398f8fd458b1545c9f7eec490931622131cd7f5e682f82b914e2a278333b5844e5515918e13ea89  art_standalone-726860e0026668fefd0fa4fed81e1a2f419fe200.tar.gz
+c012820e610a763b43af0398e050a16e12153888b76ce02d5f4ae73ffac311018fb7a4c9d5ef02bf144bcc87c2d3e383d3e974442944460a03243eb413861fe7  art_standalone-6b5ca8165d49b8f0070b78472b7c998fa6cdeeb7.tar.gz
 "
