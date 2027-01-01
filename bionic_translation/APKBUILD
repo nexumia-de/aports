@@ -4,9 +4,9 @@
 # and __strncat_chk, which DB Navigator's native libraries need. _commit
 # and pkgver are updated by scripts/update.sh.
 pkgname=bionic_translation
-pkgver=0_git20261222082646
+pkgver=0_git20270101105423
 pkgrel=0
-_commit="211b5bbcc7b172244c8c95408bb982382376a72a"
+_commit="98beb3f27b5c4b4cb059f3d7a030886996e08fc6"
 pkgdesc="A set of libraries for loading bionic-linked .so files on musl/glibc (nexumia-de fork)"
 url="https://github.com/nexumia-de/bionic_translation"
 arch="aarch64"
@@ -40,5 +40,5 @@ package() {
 }
 
 sha512sums="
-ab3f8d7b2860425f05cfacfdba86c0d5c478013e8ffc02cee9b7ee39d520edad1df36bf797b9289b22f05eb4372ba394a6400208284b606a8ece94efb68163cb  bionic_translation-211b5bbcc7b172244c8c95408bb982382376a72a.tar.gz
+9dc0d4730f33c57173e84049d8e892782761c46270796e92b4782b09bc49007b9643e101d833e148852cc1582ed21bf115e1622ac3fbe2d2b1a8349be00340a0  bionic_translation-98beb3f27b5c4b4cb059f3d7a030886996e08fc6.tar.gz
 "
